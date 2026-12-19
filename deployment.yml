@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react-django-deployment
+  labels:
+    app: react-django-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: react-django-app
+  template:
+    metadata:
+      labels:
+        app: react-django-app
+    spec:
+      containers:
+        - name: react-django-container
+          image: harssh24/react-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
